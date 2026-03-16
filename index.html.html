@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <header>
+    
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background:
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                url("милитари.avif") no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        
+
+        /* шапка */
+        header {
+            padding: 40px 60px;
+        }
+
+         header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        
+
+        /* секции */
+        section {
+            padding: 80px 60px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        
+        .section-title::after {
+            content: "";
+            width: 80px;
+            height: 4px;
+            background: #ffcc00; /* золотой */
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* фото */
+        .gallery {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .photo-card {
+            width: 30%;
+            background-color: #3a4d2f !important; /* военный зелёный */
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            transform: translateY(40px);
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .photo-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .caption {
+           padding: 20px;
+           font-size: 18px;
+           font-weight: 600;
+           text-align: center;
+           background-color: #3a4d2f !important; /* тот же зелёный */
+           color: #ffffff;
+        }
+
+        /* видео */
+        .video-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 18px 36px;
+            font-size: 20px;
+            font-weight: 600;
+            text-decoration: none;
+            color: #fff;
+            background: #000;
+            border-radius: 50px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .video-link:hover {
+            background: #333;
+            transform: translateY(-3px);
+        }
+
+        /* описание */
+        .description {
+            max-width: 900px;
+            font-size: 22px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* анимация*/
+        .show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* адаптив */
+        @media (max-width: 900px) {
+            .gallery {
+                flex-direction: column;
+            }
+
+            .photo-card {
+                width: 100%;
+            }
+
+            header, section {
+                padding: 40px 20px;
+            }
+        }
+/* Звезда */
+.star {
+    text-align: center;
+    font-size: 50px;
+    color: #ffcc00;
+    margin-bottom: 10px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Лёгкое свечение */
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ffcc00; }
+    to { text-shadow: 0 0 25px #ff9900; }
+}
+
+/* Заголовок торжественный */
+header h1 {
+    text-shadow: 0 0 15px rgba(255, 204, 0, 0.6);
+}
+
+/* Военная рамка карточек */
+.photo-card {
+    border: 2px solid #ffcc00;
+}
+
+/* Эффект при наведении */
+.photo-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(255, 204, 0, 0.5);
+}
+h1, h2 {
+    color: #ffcc00; /* золотой цвет */
+    text-shadow:
+        0 0 8px rgba(255, 204, 0, 0.8),
+        0 0 15px rgba(255, 153, 0, 0.6),
+        0 0 25px rgba(255, 120, 0, 0.4);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+/* Плавное мерцание */
+@keyframes titleGlow {
+    from {
+        text-shadow:
+            0 0 5px rgba(255, 204, 0, 0.6),
+            0 0 10px rgba(255, 153, 0, 0.4);
+    }
+    to {
+        text-shadow:
+            0 0 15px rgba(255, 204, 0, 1),
+            0 0 30px rgba(255, 120, 0, 0.8);
+    }
+}
+.caption {
+    color: #ffcc00; /* золотой */
+    text-shadow:
+        0 0 6px rgba(255, 204, 0, 0.8),
+        0 0 12px rgba(255, 153, 0, 0.6),
+        0 0 20px rgba(255, 120, 0, 0.4);
+    animation: captionGlow 2s ease-in-out infinite alternate;
+}
+
+/* Плавное мерцание */
+@keyframes captionGlow {
+    from {
+        text-shadow:
+            0 0 4px rgba(255, 204, 0, 0.6),
+            0 0 8px rgba(255, 153, 0, 0.4);
+    }
+    to {
+        text-shadow:
+            0 0 12px rgba(255, 204, 0, 1),
+            0 0 25px rgba(255, 120, 0, 0.8);
+    }
+}
+.hero-block {
+    max-width: 1200px;
+    margin: 60px auto;
+}
+
+.hero-card {
+    display: flex;
+    gap: 40px;
+    background: rgba(20, 20, 20, 0.9);
+    border-radius: 25px;
+    padding: 40px;
+    border: 2px solid #ffcc00;
+    box-shadow: 0 0 30px rgba(255, 204, 0, 0.4);
+}
+
+.hero-image img {
+    width: 300px;
+    border-radius: 20px;
+    border: 3px solid #ffcc00;
+}
+
+.hero-text {
+    color: white;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.hero-text h2 {
+    color: #ffcc00;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(255, 204, 0, 0.8);
+}
+
+.hero-text strong {
+    color: #ffcc00;
+    font-size: 20px;
+}
+
+/* Адаптив */
+@media (max-width: 900px) {
+    .hero-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image img {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+}
+.hero-text h2 {
+    color: #ffcc00;
+    text-align: center;
+    text-shadow:
+        0 0 8px rgba(255, 204, 0, 0.8),
+        0 0 15px rgba(255, 153, 0, 0.6),
+        0 0 25px rgba(255, 120, 0, 0.4);
+    animation: heroTitleGlow 2s ease-in-out infinite alternate;
+}
+
+/* Плавное мерцание */
+@keyframes heroTitleGlow {
+    from {
+        text-shadow:
+            0 0 5px rgba(255, 204, 0, 0.6),
+            0 0 10px rgba(255, 153, 0, 0.4);
+    }
+    to {
+        text-shadow:
+            0 0 15px rgba(255, 204, 0, 1),
+            0 0 30px rgba(255, 120, 0, 0.8);
+    }
+}
+.hero-exp-title {
+    color: #ffcc00;
+    text-align: center;
+    font-size: 32px;
+    margin: 40px 0;
+
+    text-shadow:
+        0 0 8px rgba(255, 204, 0, 0.8),
+        0 0 18px rgba(255, 170, 0, 0.7),
+        0 0 30px rgba(255, 120, 0, 0.6);
+
+    animation: expGlow 2s ease-in-out infinite alternate;
+}
+
+/* анимация свечения */
+
+@keyframes expGlow {
+    from {
+        text-shadow:
+            0 0 5px rgba(255,204,0,0.6),
+            0 0 12px rgba(255,170,0,0.5);
+    }
+
+    to {
+        text-shadow:
+            0 0 18px rgba(255,204,0,1),
+            0 0 35px rgba(255,140,0,0.9);
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+    <div class="star">★</div>
+    <h1>Музей Боевой Славы МБУ "ГИМНАЗИЯ 48"
+        г.о Тольятти
+    </h1>
+</header>
+<section class="hero-block">
+    <h2 class="hero-exp-title">
+Экспозиция "Герою России Олегу Долгову", бойцу отряда специального назначения Русь
+</h2>
+    <div class="hero-card">
+        <div class="hero-image">
+            <img src="долгов.jpg" alt="Олег Долгов Николаевич">
+        </div>
+        <div class="hero-text">
+            <h2>Герой России Олег Долгов Николаевич</h2>
+            <p>
+            С 15 по 16 января 1996 года при проведении специальной операции по освобождению заложников в селе Первомайское Олег Долгов действовал в составе одной из штурмовых групп...
+            </p>
+
+            <p>
+            16 января в течение более шести часов штурмовая группа сдерживала попытки боевиков вытеснить подразделения федеральных войск...
+            </p>
+
+            <p>
+            Олег получил лёгкое ранение, но продолжил выполнение задачи. Во время оказания помощи товарищу снайпер-террорист смертельно ранил его. 
+            Врачи установили, что смерть наступила мгновенно.
+            </p>
+
+            <p>
+            <strong>20 июля 1996 г. Олегу Долгову Николаевичу было присвоено звание «Герой России» посмертно.</strong>
+            </p>
+        </div>
+    </div>
+    <section>
+<section>
+
+<h2 class="section-title">Экспозиция специальной военной операции</h2>
+
+<div class="gallery">
+
+<div class="photo-card">
+<img src="1.webp" alt="Экспозиция СВО">
+<div class="caption">Предпосылки специальной военной операции</div>
+</div>
+
+<div class="photo-card">
+<img src="2.webp" alt="Экспозиция СВО">
+<div class="caption">Предпосылки специальной военной операции</div>
+</div>
+
+<div class="photo-card">
+<img src="3.webp" alt="Экспозиция СВО">
+<div class="caption">Предпосылки специальной военной операции</div>
+</div>
+
+<div class="photo-card">
+<img src="4.webp" alt="Экспозиция СВО">
+<div class="caption">Предпосылки специальной военной операции</div>
+</div>
+
+<div class="photo-card">
+<img src="46a08e0b-8728-4acd-8cfa-8fbbe1f11dd3.webp" alt="Экспозиция СВО">
+<div class="caption">Герои специальной военной операции</div>
+</div>
+
+<div class="photo-card">
+<img src="dc6b86b2-f7b4-43e0-a51e-5ff8fdbf57cf.webp" alt="Экспозиция СВО">
+<div class="caption">Герои специальной военной операции</div>
+</div>
+
+</div>
+
+</section>
+
+</section>
+
+    <!-- ФОТОГАЛЕРЕЯ -->
+    <section>
+        <h2 class="section-title">Экспозиции музея</h2>
+    
+
+        <div class="gallery">
+            <div class="photo-card">
+                <img src="ber.jpg.jpg" alt="Диорама Битва за Берлин">
+                <div class="caption">Диорама «Битва за Берлин».
+                    Стратегическая наступательная операция советских войск, 
+                    в результате которой Советский Союз добился безоговорочной капитуляции нацисткой Германии. 
+                    Проводилась с 16 апреля по 2 мая 1945 года.
+                </div>
+            </div>
+
+            <div class="photo-card">
+                <img src="fors.jpg.jpg" alt="Диорама Форсирование Днепра">
+                <div class="caption">Диорама «Форсирование Днепра».
+                    Ряд взаимосвязанных стратегических операций советских войск во время Великой Отечественной войны в августе — декабре 1943 года.
+                </div>
+            </div>
+
+            <div class="photo-card">
+                <img src="kursk.jpg.jpg" alt="Диорама Курская битва">
+                <div class="caption">Диорама «Курская битва».
+                    Боевые действия между советскими войсками и силами нацистской Германии в районе Курского выступа в ходе Великой Отечественной войны.
+                    Проходила с 5 июля по 23 августа 1943 года
+                </div>
+            </div>
+
+             <div class="photo-card">
+                <img src="moscow.jpg" alt="Диорама Битва за Москву">
+                <div class="caption">Диорама «Битва за Москву».
+                    Боевые действия советских войск и сил нацистской Германии на московском направлении в ходе Великой Отечественной войны. 
+                    Проходила с 30 сентября 1941 года по 20 апреля 1942 года и стала одним из ключевых моментов Второй мировой войны.
+                </div>
+            </div>
+
+            <div class="photo-card">
+                <img src="ленинград.jpg" alt="Диорама Блокада Ленинграда">
+                <div class="caption">Диорама «Блокада Ленинграда».
+                    Военная блокада города Ленинграда войсками нацистской Германии, Финляндии и их союзников во время Великой Отечественной войны.
+                     Длилась с 8 сентября 1941 года по 27 января 1944 года блокада продолжалась 872 дня.
+                </div>
+            </div>
+
+            <div class="photo-card">
+                <img src="ыефдштпкфв.jpg" alt="Диорама Сталинградская битва">
+                <div class="caption">Диорама «Сталинградская битва».
+                    Одно из важнейших и крупнейших сражений Великой Отечественной войны между Красной армией и вермахтом закончившееся победой советских войск.
+                    Крупное поражение гитлеровских войск под Сталинградом привело к перелому во всей Второй мировой войны. 
+                    Длилась с 17 июля 1942 года по 2 февраля 1943 года
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ВИДЕО -->
+    <section>
+    <h2 class="section-title">Виртуальная экскурсия по музею Боевой Славы</h2>
+
+    <div style="text-align:center;">
+        <video width="800" controls>
+            <source src="0315.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+        </video>
+    </div>
+</section>
+
+    <!-- ОПИСАНИЕ МУЗЕЯ -->
+    <section>
+        <h2 class="section-title">О музее</h2>
+<div class="description">
+            Музей Боевой Славы МБУ "ГИМНАЗИЯ 48" — это место сохранения исторической памяти,
+            посвящённое подвигу советского народа в годы Великой Отечественной войны.
+            Экспозиции музея включают диорамы ключевых сражений, архивные материалы,
+            фотографии, документы и личные вещи участников боевых действий.
+            Музей служит важным центром патриотического воспитания учащихся,
+            формируя уважение к истории, мужеству и самоотверженности защитников Родины.
+        </div>
+    </section>
+
+    <!-- анимация-->
+    <script>
+        const cards = document.querySelectorAll('.photo-card');
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, {
+            threshold: 0.3
+        });
+
+        cards.forEach(card => observer.observe(card));
+    </script>
+
+</body>
+</html>
